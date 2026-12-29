@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0A5FAF"><meta name="apple-mobile-web-app-title" content="E-Katalog">
+<title>E-Katalog</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="favicon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;background:#0A5FAF;color:#fff;font:500 15px/1.5 -apple-system,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:32px}
+img{width:148px;height:148px}p{margin:0;max-width:320px}#ket{font-weight:600}a{border-radius:24px;padding:12px 24px;background:#fff;color:#0A5FAF;font-weight:600;text-decoration:none}a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none}
+</style></head><body>
+<img src="ikon-512.png" alt=""><p id="ket">Membuka E-Katalog</p>
+<a id="buka" href="https://script.google.com/a/macros/lws.co.id/s/AKfycbwW4wUgWVO4xh6aPQ_Cs6ufMZe3TJMJ6mghTyNWY9f6a6oY3K_MqoRN_-P_8fqM_l-h/exec">Buka E-Katalog</a><p>Gunakan akun Google kantor.</p>
+<p id="pasang" hidden>Pasang di layar utama: ketuk tombol <b>Bagikan</b>, lalu <b>Tambah ke Layar Utama</b>.</p>
+<script>
+(function () {
+  var t = document.getElementById('buka'), a = t.href, k = document.getElementById('ket'), ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), layar = navigator.standalone || matchMedia('(display-mode: standalone)').matches, pernah = 0;
+  try { pernah = localStorage.getItem('ek_buka'); } catch (e) { }
+  function buka() { if (navigator.onLine === false) { k.textContent = 'Tidak ada koneksi. Periksa internet, lalu coba lagi.'; return; } k.textContent = 'Membuka E-Katalog'; location.replace(a); }
+  t.addEventListener('click', function () { try { localStorage.setItem('ek_buka', '1'); } catch (e) { } });
+  /* iPhone: kunjungan pertama berhenti di sini, supaya halaman ini bisa ditambahkan ke Layar Utama */
+  if (ios && !layar && !pernah) { k.textContent = 'E-Katalog'; document.getElementById('pasang').hidden = false; return; }
+  window.addEventListener('online', buka); setTimeout(buka, 400);
+})();
+</script></body></html>
